@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BrandMind 🧠
 
 **Data-Driven Brand Psychology for Revenue Growth.**
@@ -79,3 +80,7 @@ npm start
 ## 📄 License
 
 This project is proprietary and confidential.
+=======
+# BrandMind
+AI-powered brand perception psychology platform - Psychology-driven SaaS for effective brand building
+>>>>>>> 03d551ed30612c8d4fb562d090442f15f3f05833
