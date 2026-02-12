@@ -1,0 +1,44 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="240" height="800" fill="#1E293B"/> <!-- Sidebar -->
+  <rect x="240" y="0" width="960" height="64" fill="white" stroke="#E2E8F0"/> <!-- Header -->
+  
+  <!-- Content Area -->
+  <g transform="translate(280, 100)">
+    <text x="0" y="0" font-family="sans-serif" font-weight="bold" font-size="32" fill="#1E293B">Dashboard</text>
+    
+    <!-- KPI Cards -->
+    <g transform="translate(0, 40)">
+      <rect width="200" height="120" rx="8" fill="white" stroke="#E2E8F0"/>
+      <text x="20" y="30" font-family="sans-serif" font-size="14" fill="#64748B">Conversion Rate</text>
+      <text x="20" y="70" font-family="sans-serif" font-weight="bold" font-size="32" fill="#1E293B">3.2%</text>
+      <text x="20" y="100" font-family="sans-serif" font-size="12" fill="#10B981">↑ 12% vs last month</text>
+      
+      <g transform="translate(220, 0)">
+        <rect width="200" height="120" rx="8" fill="white" stroke="#E2E8F0"/>
+        <text x="20" y="30" font-family="sans-serif" font-size="14" fill="#64748B">ARPA</text>
+        <text x="20" y="70" font-family="sans-serif" font-weight="bold" font-size="32" fill="#1E293B">$420</text>
+        <text x="20" y="100" font-family="sans-serif" font-size="12" fill="#10B981">↑ 5% vs last month</text>
+      </g>
+      
+      <g transform="translate(440, 0)">
+        <rect width="200" height="120" rx="8" fill="white" stroke="#E2E8F0"/>
+        <text x="20" y="30" font-family="sans-serif" font-size="14" fill="#64748B">Churn Rate</text>
+        <text x="20" y="70" font-family="sans-serif" font-weight="bold" font-size="32" fill="#1E293B">0.8%</text>
+        <text x="20" y="100" font-family="sans-serif" font-size="12" fill="#10B981">↓ 2% vs last month</text>
+      </g>
+      
+      <g transform="translate(660, 0)">
+        <rect width="200" height="120" rx="8" fill="white" stroke="#E2E8F0"/>
+        <text x="20" y="30" font-family="sans-serif" font-size="14" fill="#64748B">NRR</text>
+        <text x="20" y="70" font-family="sans-serif" font-weight="bold" font-size="32" fill="#1E293B">115%</text>
+        <text x="20" y="100" font-family="sans-serif" font-size="12" fill="#10B981">↑ 8% vs last month</text>
+      </g>
+    </g>
+    
+    <!-- Main Chart Area -->
+    <rect x="0" y="190" width="860" height="400" rx="8" fill="white" stroke="#E2E8F0"/>
+    <text x="20" y="220" font-family="sans-serif" font-weight="bold" font-size="18" fill="#1E293B">Revenue Growth</text>
+    <polyline points="40,500 120,480 200,450 280,460 360,400 440,380 520,320 600,280 680,250 760,200 840,180" fill="none" stroke="#6366F1" stroke-width="4"/>
+  </g>
+</svg>
