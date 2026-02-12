@@ -26,6 +26,7 @@ import {
     type DiagnosticInput,
     type DiagnosticResult,
 } from "@/lib/brand-diagnostic";
+import { scanBrandWebsite } from "@/lib/ai-scanner";
 import { industryOptions, kpiOptions } from "@/config/industries";
 import { ScoreGauge } from "@/components/diagnostic/ScoreGauge";
 import { GapCard } from "@/components/diagnostic/GapCard";
@@ -89,6 +90,8 @@ export default function DiagnosticPage({ params }: PageProps) {
     const [input, setInput] = useState<DiagnosticInput>(createEmptyDiagnosticInput());
     const [result, setResult] = useState<DiagnosticResult | null>(null);
     const [phase, setPhase] = useState<"form" | "running" | "results">("form");
+    const [scanUrl, setScanUrl] = useState("");
+    const [isScanning, setIsScanning] = useState(false);
     const [progress, setProgress] = useState(0);
     const [formExpanded, setFormExpanded] = useState(true);
 
@@ -164,6 +167,59 @@ export default function DiagnosticPage({ params }: PageProps) {
         setResult(null);
         setPhase("form");
         setFormExpanded(true);
+    }
+
+    // ── AI Scan Handler ─────────────────────────────────────────────
+    async function handleAiScan() {
+        if (!scanUrl) return;
+        setIsScanning(true);
+        setPhase("running");
+        setProgress(10); // Start
+
+        try {
+            // Simulated interim progress
+            const interval = setInterval(() => {
+                setProgress((p) => Math.min(p + 5, 90));
+            }, 800);
+
+            const aiResult = await scanBrandWebsite(scanUrl);
+
+            clearInterval(interval);
+            setProgress(100);
+
+            if (aiResult) {
+                setResult(aiResult);
+
+                // Also pre-fill the form inputs just in case user wants to see them
+                setInput(prev => ({
+                    ...prev,
+                    websiteUrl: scanUrl,
+                    // We could map more fields if AI returns them, but for now we trust the Result object
+                }));
+
+                // Update brand score
+                if (brand) {
+                    const updatedBrand = { ...brand, diagnosticScore: aiResult.overallScore };
+                    setBrand(updatedBrand);
+                    localStorage.setItem("brandmind_current_brand", JSON.stringify(updatedBrand));
+                }
+
+                setTimeout(() => {
+                    setPhase("results");
+                    setIsScanning(false);
+                }, 500);
+            } else {
+                // Fallback or error
+                setPhase("form");
+                setIsScanning(false);
+                alert("Could not analyze the website. Please check the URL.");
+            }
+        } catch (err) {
+            console.error(err);
+            setPhase("form");
+            setIsScanning(false);
+            alert("Analysis failed. Please try manual entry.");
+        }
     }
 
     // ═════════════════════════════════════════════════════════════════
@@ -432,6 +488,46 @@ export default function DiagnosticPage({ params }: PageProps) {
                 </div>
                 <p className="text-sm" style={{ color: "hsl(var(--text-tertiary))" }}>
                     Answer the questions below so BrandMind can evaluate your brand&apos;s psychology across visual identity, messaging, pricing, and trust.
+                </p>
+            </div>
+
+            {/* ── AI Quick Scan ────────────────────────────────────────── */}
+            <div className="card mb-8 border-brand-primary/20 bg-brand-primary/5">
+                <div className="flex flex-col md:flex-row gap-4 items-end">
+                    <div className="flex-1 w-full">
+                        <label className="text-sm font-bold flex items-center gap-2 mb-2" style={{ color: "hsl(var(--brand-primary))" }}>
+                            <Sparkles size={16} />
+                            AI Instant Analysis
+                        </label>
+                        <input
+                            type="url"
+                            placeholder="Enter website URL (e.g., https://stripe.com)"
+                            className="input-field bg-white"
+                            value={scanUrl}
+                            onChange={(e) => setScanUrl(e.target.value)}
+                        />
+                    </div>
+                    <button
+                        onClick={handleAiScan}
+                        disabled={!scanUrl || isScanning}
+                        className="btn-secondary whitespace-nowrap"
+                        style={{ height: 42, background: "white" }}
+                    >
+                        {isScanning ? (
+                            <>
+                                <Loader2 size={16} className="animate-spin" />
+                                Scanning...
+                            </>
+                        ) : (
+                            <>
+                                <Brain size={16} />
+                                Diagnose with AI
+                            </>
+                        )}
+                    </button>
+                </div>
+                <p className="text-xs mt-2 opacity-70">
+                    Our AI agent will scrape your site, analyze messaging & pricing psychology, and generate a report in 30 seconds.
                 </p>
             </div>
 
